@@ -1,0 +1,38 @@
+name: IDFAViewer
+options:
+  bundleIdPrefix: net.oqzl.wh
+  deploymentTarget:
+    iOS: "17.2"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+
+schemes:
+  IDFAViewer:
+    build:
+      targets:
+        IDFAViewer: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+  IDFAViewer:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: IDFA確認
+        ITSAppUsesNonExemptEncryption: false
+        NSUserTrackingUsageDescription: あなたの端末の広告識別子（IDFA）を表示するために使用します。表示以外の目的では使用しません。
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.oqzl.wh.idfa-viewer
+        TARGETED_DEVICE_FAMILY: "1"
